@@ -7,7 +7,7 @@
   --line:#ece4d9; --accent:#2f6b5e; --accent-d:#245448; --accent-l:#e9f1ee;
   --clay:#c98a5e; --clay-l:#f8eade;
   --ok:#3f7d5a; --ok-bg:#eaf4ee; --bad:#b4543f; --bad-bg:#fbeeea;
-  --r:14px;
+  --r:14px; --muted:#6f665e;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
