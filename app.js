@@ -96,6 +96,15 @@ function viewSignup() {
 }
 
 // -------------------------------------------------------------- parent views
+// تنقّل من فوق: سِجمنتيد (مش شريط تحت) — لوحة العيلة / متابعة الطفل / شاشة الطفل
+function segNav(active, kidId) {
+  const b = kidId ? `#/board/${kidId}` : '#/dashboard';
+  const k = kidId ? `#/kid/${kidId}` : '#/dashboard';
+  const item = (key, href, label, icon) =>
+    `<a href="${href}" ${active === key ? 'aria-current="page"' : ''}>${icon} ${label}</a>`;
+  return `<nav class="seg" aria-label="التنقّل">${item('home', '#/dashboard', 'لوحتي', '🏠')}${item('board', b, 'المتابعة', '📋')}${item('kid', k, 'شاشة الطفل', '🧒')}</nav>`;
+}
+
 function kidCard(c) {
   return `
     <div class="kid">
@@ -120,6 +129,7 @@ async function viewDashboard() {
   view.innerHTML = `
     <h1>أهلاً ${esc(state.user.name)}</h1>
     <p class="lede">${pendingTotal ? `عندك ${num(pendingTotal)} مهمة مستنية تأكيد.` : 'كل حاجة متأكدة، يوم سعيد.'}</p>
+    ${segNav('home', d.children[0] ? d.children[0].id : null)}
     <div class="card">
       <h2>عيالك</h2>
       ${d.children.length ? d.children.map(kidCard).join('') : `<div class="empty"><span class="big">🐣</span>لسه مفيش أطفال. أضف طفل وابدأ مهامه.</div>`}
@@ -197,10 +207,7 @@ async function viewBoard(childId) {
   if (!kid) { location.hash = '#/dashboard'; return; }
 
   view.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-      <a class="btn ghost small" href="#/dashboard">رجوع</a>
-      <a class="btn gold small" href="#/kid/${kid.id}">شاشة ${esc(kid.name)}</a>
-    </div>
+    ${segNav('board', kid.id)}
     <h1>${esc(kid.avatar)} ${esc(kid.name)}</h1>
     <p class="lede">${num(kid.points)} نقطة · ${num(kid.stars)} نجمة</p>
 
@@ -295,9 +302,11 @@ async function viewKid(childId) {
   const pct = d.tasks.length ? Math.round((done / d.tasks.length) * 100) : 0;
 
   view.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-      <a class="btn ghost small" href="#/dashboard">رجوع</a>
-      <span class="pill">${num(d.points)} نقطة ⭐ ${num(d.stars)} نجمة</span>
+    ${segNav('kid', d.child.id)}
+    <div class="stat">
+      <div><b>${num(d.points)}</b><span>نقطة</span></div>
+      <div><b>${num(d.stars)}</b><span>نجمة</span></div>
+      <div><b>${num(done)}/${num(d.tasks.length)}</b><span>مهمة خلصت</span></div>
     </div>
     <h1>${esc(d.child.avatar)} مهام ${esc(d.child.name)} النهاردة</h1>
     <div class="bar"><i style="width:${pct}%"></i></div>
