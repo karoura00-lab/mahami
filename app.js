@@ -394,7 +394,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
     b.id = 'pwaInstall';
     b.type = 'button';
     b.textContent = 'تثبيت';
-    b.style.cssText = 'margin-inline-start:8px;min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid #6d1f2c;background:transparent;color:#6d1f2c;font:inherit;font-size:14px;cursor:pointer';
+    b.style.cssText = 'margin-inline-start:8px;min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid #ece4d9;background:#fff;color:#2f6b5e;font-weight:700;font:inherit;font-size:14px;cursor:pointer';
     b.addEventListener('click', async () => {
       if (!INSTALL_PROMPT) return;
       INSTALL_PROMPT.prompt();
