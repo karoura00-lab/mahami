@@ -13,8 +13,8 @@
     "minimal-ui"
   ],
   "orientation": "portrait",
-  "background_color": "#fbf5e6",
-  "theme_color": "#6d1f2c",
+  "background_color": "#fbf8f3",
+  "theme_color": "#2f6b5e",
   "categories": [
     "education",
     "productivity"
